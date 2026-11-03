@@ -471,7 +471,7 @@ const Nav = (): ReactElement => {
             </button>
           ))}
           <a
-            href="/Odude_Adeife_Oluwadamilola_FlowCV_Resume.pdf"
+            href="/Odude_Adeife_Oluwadamilola_CV.pdf"
             download
             style={{
               marginLeft: 16,
@@ -888,6 +888,15 @@ const projectItems: ProjectItem[] = [
     title: "Plant Entry",
     desc: "Plant-performance monitoring and reporting system for Dangote Fertilizers, with JPA/Hibernate data access.",
     tags: ["Spring Boot", "Vaadin", "MySQL"],
+  },
+  {
+    id: "choply",
+    colSpan: 7,
+    src: "",
+    version: "05/2026 — PRESENT",
+    title: "Choply",
+    desc: "Choply is a food delivery app where you discover meals through short videos: restaurants post 8–15 second reels of their dishes, and you order straight from the feed. It gives strong up-and-coming restaurants a stage to be seen, and every order is delivered by Choplers. Customers earn Chop Rewards when friends they invite order, making Choply a Gen Z way to find and order food.",
+    tags: ["Nest.js", "Supabase"],
   },
 ];
 
