@@ -856,7 +856,7 @@ const projectItems: ProjectItem[] = [
   {
     id: "dara",
     colSpan: 5,
-    src: "https://res.cloudinary.com/gb6p9b7e/video/upload/v1790074159/dara.mp4",
+    src: "",
     version: "06/2025 — PRESENT",
     title: "Dara",
     desc: "Backend for a platform bridging discerning customers with skilled service providers.",
