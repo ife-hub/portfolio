@@ -31,6 +31,10 @@ const token: Token = {
   surfaceVariant: "#31353c",
 };
 
+/* ─── Fluid sizing helpers (work inline, no media query needed) ─ */
+const sectionPad = "clamp(64px, 12vw, 120px) 0";
+const h2Size = "clamp(28px, 6vw, 48px)";
+
 /* ─── Global styles injected once ───────────────────────────── */
 const GlobalStyles = (): ReactElement => (
   <style>{`
@@ -39,7 +43,7 @@ const GlobalStyles = (): ReactElement => (
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       background-color: #0d1117;
@@ -47,6 +51,16 @@ const GlobalStyles = (): ReactElement => (
       background-size: 24px 24px;
       color: #dfe2eb;
       font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal; font-style: normal;
+      line-height: 1; letter-spacing: normal; text-transform: none;
+      display: inline-block; white-space: nowrap;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
     }
 
     .font-display  { font-family: 'Syne', sans-serif; }
@@ -68,13 +82,100 @@ const GlobalStyles = (): ReactElement => (
       border-color: #00f0ff !important;
     }
 
+    /* ── Layout primitives ── */
+    .site-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 64px; }
+
+    .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+    .span-label     { grid-column: 1 / 5; }
+    .span-body      { grid-column: 5 / 13; position: relative; }
+    .span-hero-text { grid-column: 1 / 9; }
+    .span-hero-art  { grid-column: 9 / 13; display: flex; align-items: center; justify-content: center; opacity: 0.4; }
+
+    .stack-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+    .hero {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 96px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #00f0ff;
+    }
+    .hero-badge > span:first-child { flex-shrink: 0; }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(26px, 6vw, 80px);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      color: #00f0ff; text-transform: uppercase; margin-bottom: 24px;
+      overflow-wrap: anywhere;
+    }
+    .hero-sub {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 5vw, 48px);
+      font-weight: 700; line-height: 1.2; color: #dfe2eb; margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; letter-spacing: 0.1em; font-weight: 500;
+      color: #00f0ff; margin-bottom: 32px;
+    }
+
+    .exp-item { padding-left: 40px; position: relative; }
+    .exp-company {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 600; color: #dfe2eb;
+    }
+
+    .contact-actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 24px 64px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; opacity: 0.8;
+    }
+
+    /* ── Nav ── */
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 16px 64px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .nav-brand {
+      font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+      color: #00f0ff; letter-spacing: -0.02em; white-space: nowrap;
+    }
+    .nav-desktop { display: flex; gap: 32px; align-items: center; }
+    .nav-toggle {
+      display: none; width: 44px; height: 44px; flex-shrink: 0;
+      align-items: center; justify-content: center;
+      background: none; border: 1px solid #3b494b; color: #00f0ff; cursor: pointer;
+    }
+    .nav-mobile-panel {
+      display: none;
+      padding: 0 20px 20px;
+      max-height: calc(100vh - 64px); overflow-y: auto;
+    }
+
     .nav-link {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px; letter-spacing: 0.1em; font-weight: 500;
       text-decoration: none; padding-bottom: 4px;
       color: #c1c7d0; transition: color 0.3s;
+      background: none; border: none; cursor: pointer;
     }
     .nav-link:hover, .nav-link.active { color: #00f0ff; border-bottom: 2px solid #00f0ff; }
+
+    .nav-mobile-panel .nav-link,
+    .nav-mobile-panel .nav-link:hover,
+    .nav-mobile-panel .nav-link.active {
+      display: block; width: 100%; text-align: left;
+      padding: 16px 0; font-size: 13px;
+      border-bottom: 1px solid rgba(59,73,75,0.5);
+    }
+
+    section[id] { scroll-margin-top: 72px; }
 
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
@@ -136,9 +237,48 @@ const GlobalStyles = (): ReactElement => (
       to { stroke-dashoffset: -24; }
     }
 
+    /* ── Touch devices: no hover, no cursor ── */
+    @media (hover: none) {
+      .hover-hint  { display: none !important; }
+      .cursor-glow { display: none !important; }
+    }
+
+    /* ── Tablet: tighter gutters ── */
+    @media (max-width: 1024px) {
+      .site-main, .nav-inner, .footer-inner { padding-left: 32px; padding-right: 32px; }
+    }
+
+    /* ── Nav collapses to hamburger before it can overflow ── */
+    @media (max-width: 960px) {
+      .nav-desktop { display: none; }
+      .nav-toggle  { display: inline-flex; }
+      .nav-mobile-panel { display: block; }
+    }
+
+    /* ── Mobile ── */
     @media (max-width: 768px) {
+      .site-main, .nav-inner, .footer-inner { padding-left: 20px; padding-right: 20px; }
+      .nav-inner { padding-top: 10px; padding-bottom: 10px; }
+      .nav-brand { font-size: 16px; }
+
       .hide-mobile { display: none !important; }
       .col-full { grid-column: 1 / -1 !important; }
+
+      .grid-12 { grid-template-columns: 1fr; gap: 0; }
+      .span-label, .span-body, .span-hero-text, .span-hero-art { grid-column: 1 / -1; }
+      .section-label { margin-bottom: 16px; }
+
+      .stack-cols { grid-template-columns: 1fr; gap: 32px; }
+
+      .hero { padding-top: 88px; padding-bottom: 56px; }
+      .hero-badge { font-size: 11px; }
+      .btn-primary { padding: 14px 24px; font-size: 16px; }
+
+      .exp-item { padding-left: 28px; }
+
+      .contact-actions { flex-direction: column; align-items: stretch; gap: 16px; }
+
+      .footer-inner { flex-direction: column; text-align: center; }
     }
   `}</style>
 );
@@ -240,7 +380,7 @@ const ProjectCardVideo = ({
     <div
       ref={cardRef}
       className="col-full"
-      style={{ gridColumn: `span ${colSpan}`, marginTop: offsetTop || 0 }}
+      style={{ gridColumn: `span ${colSpan}`, marginTop: offsetTop || 0, minWidth: 0 }}
       tabIndex={0}
       onMouseEnter={() => setEngaged(true)}
       onMouseLeave={() => setEngaged(false)}
@@ -304,9 +444,10 @@ const ProjectCardVideo = ({
           {version}
         </div>
 
-        {/* Play hint, only while idle */}
+        {/* Play hint, only while idle and only where hover exists */}
         {hasVideo && (
           <div
+            className="hover-hint"
             style={{
               position: "absolute",
               bottom: 12,
@@ -344,11 +485,12 @@ const ProjectCardVideo = ({
         <h3
           style={{
             fontFamily: "'Syne', sans-serif",
-            fontSize: 24,
+            fontSize: "clamp(20px, 4.5vw, 24px)",
             fontWeight: 600,
             color: engaged ? token.primaryContainer : token.onSurface,
             transition: "color 0.3s",
             marginBottom: 8,
+            overflowWrap: "anywhere",
           }}
         >
           {title}
@@ -379,9 +521,9 @@ const ProjectCardVideo = ({
             letterSpacing: "0.1em",
           }}
         >
-          {tags.map((t) => (
+          {tags.map((t, i) => (
             <span
-              key={t}
+              key={`${t}-${i}`}
               style={{ padding: "2px 8px", border: `1px solid ${token.outlineVariant}`, color: token.outline }}
             >
               {t}
@@ -399,18 +541,7 @@ interface SectionLabelProps {
 }
 
 const SectionLabel = ({ children }: SectionLabelProps): ReactElement => (
-  <div
-    style={{
-      fontFamily: "'JetBrains Mono', monospace",
-      fontSize: 12,
-      letterSpacing: "0.1em",
-      fontWeight: 500,
-      color: token.primaryContainer,
-      marginBottom: 32,
-    }}
-  >
-    {children}
-  </div>
+  <div className="section-label">{children}</div>
 );
 
 /* ─── Nav ────────────────────────────────────────────────────── */
@@ -418,12 +549,24 @@ type NavLinkId = "experience" | "projects" | "stack" | "contact";
 
 const Nav = (): ReactElement => {
   const [active, setActive] = useState<NavLinkId>("experience");
+  const [open, setOpen] = useState<boolean>(false);
   const links: NavLinkId[] = ["experience", "projects", "stack", "contact"];
 
   const scrollTo = (id: NavLinkId): void => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setActive(id);
+    setOpen(false);
   };
+
+  // Close the mobile menu with Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -432,40 +575,22 @@ const Nav = (): ReactElement => {
         top: 0,
         width: "100%",
         zIndex: 50,
-        background: "rgba(16,20,26,0.85)",
+        background: "rgba(16,20,26,0.92)",
         backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
         borderBottom: `1px solid ${token.outlineVariant}44`,
       }}
     >
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          padding: "16px 64px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontSize: 20,
-            fontWeight: 700,
-            color: token.primaryContainer,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          ROOT / DEV / ARCHITECT
-        </span>
+      <div className="nav-inner">
+        <span className="nav-brand">ROOT / DEV / ARCHITECT</span>
 
-        <nav style={{ display: "flex", gap: 32, alignItems: "center" }}>
+        {/* Desktop nav */}
+        <nav className="nav-desktop" aria-label="Primary">
           {links.map((l) => (
             <button
               key={l}
               onClick={() => scrollTo(l)}
               className={`nav-link${active === l ? " active" : ""}`}
-              style={{ background: "none", border: "none", cursor: "pointer" }}
             >
               {l.toUpperCase()}
             </button>
@@ -490,35 +615,64 @@ const Nav = (): ReactElement => {
             DOWNLOAD_CV
           </a>
         </nav>
+
+        {/* Mobile toggle */}
+        <button
+          className="nav-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {open ? (
+              <>
+                <line x1="5" y1="5" x2="19" y2="19" />
+                <line x1="19" y1="5" x2="5" y2="19" />
+              </>
+            ) : (
+              <>
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </>
+            )}
+          </svg>
+        </button>
       </div>
+
+      {/* Mobile menu panel */}
+      {open && (
+        <nav id="mobile-menu" className="nav-mobile-panel" aria-label="Mobile">
+          {links.map((l) => (
+            <button
+              key={l}
+              onClick={() => scrollTo(l)}
+              className={`nav-link${active === l ? " active" : ""}`}
+            >
+              {l.toUpperCase()}
+            </button>
+          ))}
+          <a
+            href="/Odude_Adeife_Oluwadamilola_CV.pdf"
+            download
+            className="btn-outline"
+            style={{ marginTop: 20, width: "100%" }}
+          >
+            DOWNLOAD_CV
+          </a>
+        </nav>
+      )}
     </header>
   );
 };
 
 /* ─── Hero ───────────────────────────────────────────────────── */
 const Hero = (): ReactElement => (
-  <section
-    style={{
-      minHeight: "100vh",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      paddingTop: 96,
-    }}
-  >
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: 24 }}>
-      <div style={{ gridColumn: "1 / 9" }}>
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 16,
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 14,
-            color: token.primaryContainer,
-          }}
-        >
+  <section className="hero">
+    <div className="grid-12">
+      <div className="span-hero-text">
+        <div className="hero-badge">
           <span
             style={{
               width: 8,
@@ -528,36 +682,12 @@ const Hero = (): ReactElement => (
             }}
             className="animate-pulse"
           />
-          2+ YEARS_EXPERIENCE // STATUS: OPEN_TO_WORK
+          <span>2+ YEARS_EXPERIENCE // STATUS: OPEN_TO_WORK</span>
         </div>
 
-        <h1
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontSize: "clamp(40px, 6vw, 80px)",
-            fontWeight: 800,
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-            color: token.primaryContainer,
-            textTransform: "uppercase",
-            marginBottom: 24,
-          }}
-        >
-          Odude Adeife Oluwadamilola
-        </h1>
+        <h1 className="hero-title">Odude Adeife Oluwadamilola</h1>
 
-        <div
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontSize: 48,
-            fontWeight: 700,
-            lineHeight: 1.2,
-            color: token.onSurface,
-            marginBottom: 32,
-          }}
-        >
-          Full-Stack Developer
-        </div>
+        <div className="hero-sub">Full-Stack Developer</div>
 
         <p
           style={{
@@ -590,6 +720,7 @@ const Hero = (): ReactElement => (
               background: "none",
               border: "none",
               cursor: "pointer",
+              padding: "12px 0",
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 12,
               letterSpacing: "0.1em",
@@ -611,16 +742,8 @@ const Hero = (): ReactElement => (
         </div>
       </div>
 
-      {/* Terminal decoration */}
-      <div
-        style={{
-          gridColumn: "9 / 13",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          opacity: 0.4,
-        }}
-      >
+      {/* Terminal decoration (hidden on mobile) */}
+      <div className="span-hero-art hide-mobile">
         <div
           style={{
             width: "100%",
@@ -675,19 +798,19 @@ const About = (): ReactElement => (
   <section
     id="about"
     style={{
-      padding: "120px 0",
+      padding: sectionPad,
       borderTop: `1px solid ${token.outlineVariant}33`,
     }}
   >
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: 24 }}>
-      <div style={{ gridColumn: "1 / 5" }}>
+    <div className="grid-12">
+      <div className="span-label">
         <SectionLabel>// 01_BIOGRAPHY</SectionLabel>
       </div>
-      <div style={{ gridColumn: "5 / 13" }}>
+      <div className="span-body">
         <h2
           style={{
             fontFamily: "'Syne', sans-serif",
-            fontSize: 48,
+            fontSize: h2Size,
             fontWeight: 700,
             color: token.onSurface,
             marginBottom: 32,
@@ -701,7 +824,7 @@ const About = (): ReactElement => (
             flexDirection: "column",
             gap: 24,
             fontFamily: "'Outfit', sans-serif",
-            fontSize: 18,
+            fontSize: "clamp(16px, 2.4vw, 18px)",
             lineHeight: 1.6,
             color: token.secondary,
           }}
@@ -735,7 +858,7 @@ interface StackGroup {
 }
 
 const stackGroups: StackGroup[] = [
-  { label: "Back-end", items: ["Spring Boot", "Node.js", "Next.js", "Django", "MySQL", "MSSQL", "MongoDB", "MariaDB", "Maven", "Liferay"] },
+  { label: "Back-end", items: ["Spring Boot", "Node.js", "Nest.js", "Django", "MySQL", "MSSQL", "MongoDB", "MariaDB", "Maven", "Liferay"] },
   { label: "Front-end", items: ["React", "Next.js", "Vaadin", "HTML", "CSS", "JavaScript"] },
 ];
 
@@ -743,22 +866,15 @@ const Stack = (): ReactElement => (
   <section
     id="stack"
     style={{
-      padding: "120px 0",
+      padding: sectionPad,
       borderTop: `1px solid ${token.outlineVariant}33`,
     }}
   >
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: 24 }}>
-      <div style={{ gridColumn: "1 / 5" }}>
+    <div className="grid-12">
+      <div className="span-label">
         <SectionLabel>// 02_TECH_STACK</SectionLabel>
       </div>
-      <div
-        style={{
-          gridColumn: "5 / 13",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 48,
-        }}
-      >
+      <div className="span-body stack-cols">
         {stackGroups.map(({ label, items }) => (
           <div key={label}>
             <h3
@@ -898,24 +1014,60 @@ const projectItems: ProjectItem[] = [
     desc: "Choply is a food delivery app where you discover meals through short videos: restaurants post 8–15 second reels of their dishes, and you order straight from the feed. It gives strong up-and-coming restaurants a stage to be seen, and every order is delivered by Choplers. Customers earn Chop Rewards when friends they invite order, making Choply a Gen Z way to find and order food.",
     tags: ["Nest.js", "Supabase"],
   },
+  {
+    id: "business-expense",
+    colSpan: 5,
+    src: "",
+    version: "",
+    title: "Business Expense Management Dashboard",
+    desc: "",
+    tags: ["", ""],
+  },
+  {
+    id: "scam-bustr",
+    colSpan: 7,
+    src: "",
+    version: "",
+    title: "Scam Bustr",
+    desc: "",
+    tags: ["", ""],
+  },
+  {
+    id: "",
+    colSpan: 5,
+    src: "",
+    version: "",
+    title: "",
+    desc: "",
+    tags: ["", ""],
+  },
+  {
+    id: "",
+    colSpan: 7,
+    src: "",
+    version: "",
+    title: "",
+    desc: "",
+    tags: ["", ""],
+  },
 ];
 
 /* ─── Projects ───────────────────────────────────────────────── */
 const Projects = (): ReactElement => (
-  <section id="projects" style={{ padding: "120px 0", borderTop: `1px solid ${token.outlineVariant}33` }}>
+  <section id="projects" style={{ padding: sectionPad, borderTop: `1px solid ${token.outlineVariant}33` }}>
     <div
       style={{
         display: "flex",
         justifyContent: "space-between",
         alignItems: "flex-end",
-        marginBottom: 64,
+        marginBottom: "clamp(32px, 6vw, 64px)",
         flexWrap: "wrap",
-        gap: 24,
+        gap: 16,
       }}
     >
       <div>
         <SectionLabel>// 03_RELEVANT_WORKS</SectionLabel>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 48, fontWeight: 700, color: token.onSurface }}>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: h2Size, fontWeight: 700, color: token.onSurface }}>
           Architectural Catalog
         </h2>
       </div>
@@ -924,10 +1076,10 @@ const Projects = (): ReactElement => (
       </span>
     </div>
 
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: "48px 24px" }}>
-      {projectItems.map((item) => (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: "clamp(32px, 5vw, 48px) 24px" }}>
+      {projectItems.map((item, i) => (
         <ProjectCardVideo
-          key={item.id}
+          key={`${item.id}-${i}`}
           colSpan={item.colSpan}
           offsetTop={item.offsetTop}
           src={item.src}
@@ -961,8 +1113,8 @@ const experiences: ExperienceEntry[] = [
     role: "Full-Stack Web Developer",
     location: "Remote",
     bullets: [
-      "Collaborate with remote teams building scalable web apps with React, Next.js, Node.js, and NestJS.",
-      "Build RESTful APIs, responsive UIs, and optimize application performance.",
+      "I collaborate with remote teams building scalable web apps with React, Next.js, Node.js, and NestJS.",
+      "I build RESTful APIs, responsive UIs, and optimize application performance.",
     ],
   },
   {
@@ -972,9 +1124,8 @@ const experiences: ExperienceEntry[] = [
     role: "Full-Stack Web Developer",
     location: "Surulere, Lagos State, Nigeria",
     bullets: [
-      "Develop and maintain applications primarily with Spring Boot and Vaadin.",
-      "Design and optimize MySQL schemas, configure JPA/Hibernate data access, and tune slow queries.",
-      "Implement backup strategies and handle data migrations across environments.",
+      "I develop and maintain applications primarily with Spring Boot and Vaadin.",
+      "I design and optimize MySQL schemas, configure JPA/Hibernate data access, and tune slow queries.",
     ],
   },
   {
@@ -983,7 +1134,7 @@ const experiences: ExperienceEntry[] = [
     company: "Mater Dei Polytechnic",
     role: "Lecturer (National Youth Service)",
     location: "Ugwuoba, Enugu State, Nigeria",
-    body: "Taught ND1 and ND2 students System Analysis and Design, Introduction to Programming with C, and Data Analysis and Design, plus extracurricular Java lessons.",
+    body: "Taught ND1 and ND2 students System Analysis and Design, Introduction to Programming with C, and Data Analysis and Design amongst other courses. I also taught the students Java as an extra-curricular activity to help them master the language and programming in general.",
   },
   {
     period: "04/2021 — 10/2021",
@@ -996,12 +1147,12 @@ const experiences: ExperienceEntry[] = [
 ];
 
 const Experience = (): ReactElement => (
-  <section id="experience" style={{ padding: "120px 0", borderTop: `1px solid ${token.outlineVariant}33` }}>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12,1fr)", gap: 24 }}>
-      <div style={{ gridColumn: "1 / 5" }}>
+  <section id="experience" style={{ padding: sectionPad, borderTop: `1px solid ${token.outlineVariant}33` }}>
+    <div className="grid-12">
+      <div className="span-label">
         <SectionLabel>// 04_CHRONOLOGY</SectionLabel>
       </div>
-      <div style={{ gridColumn: "5 / 13", position: "relative" }}>
+      <div className="span-body">
         <div
           style={{
             position: "absolute",
@@ -1015,11 +1166,8 @@ const Experience = (): ReactElement => (
         {experiences.map((e, i) => (
           <div
             key={i}
-            style={{
-              paddingLeft: 40,
-              marginBottom: i < experiences.length - 1 ? 64 : 0,
-              position: "relative",
-            }}
+            className="exp-item"
+            style={{ marginBottom: i < experiences.length - 1 ? "clamp(40px, 8vw, 64px)" : 0 }}
           >
             <div className={e.active ? "timeline-dot-active" : "timeline-dot"} />
             <div
@@ -1032,16 +1180,7 @@ const Experience = (): ReactElement => (
             >
               {e.period}
             </div>
-            <h3
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontSize: 32,
-                fontWeight: 600,
-                color: token.onSurface,
-              }}
-            >
-              {e.company}
-            </h3>
+            <h3 className="exp-company">{e.company}</h3>
             <div
               style={{
                 fontFamily: "'Outfit', sans-serif",
@@ -1102,7 +1241,7 @@ const Contact = (): ReactElement => (
   <section
     id="contact"
     style={{
-      padding: "120px 0 128px",
+      padding: "clamp(64px, 12vw, 120px) 0 clamp(72px, 12vw, 128px)",
       borderTop: `1px solid ${token.outlineVariant}33`,
     }}
   >
@@ -1111,7 +1250,7 @@ const Contact = (): ReactElement => (
       <h2
         style={{
           fontFamily: "'Syne', sans-serif",
-          fontSize: 48,
+          fontSize: h2Size,
           fontWeight: 700,
           color: token.onSurface,
           marginBottom: 32,
@@ -1122,7 +1261,7 @@ const Contact = (): ReactElement => (
       <p
         style={{
           fontFamily: "'Outfit', sans-serif",
-          fontSize: 18,
+          fontSize: "clamp(16px, 2.4vw, 18px)",
           lineHeight: 1.6,
           color: token.secondary,
           marginBottom: 48,
@@ -1131,7 +1270,7 @@ const Contact = (): ReactElement => (
         Let's discuss how we can build your next enterprise ecosystem.
         I am currently open to new architectural challenges and strategic partnerships.
       </p>
-      <div style={{ display: "flex", justifyContent: "center", gap: 24, flexWrap: "wrap" }}>
+      <div className="contact-actions">
         <a href="mailto:adeife.odude@stu.cu.edu.ng" className="btn-outline">
           <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
             mail
@@ -1157,19 +1296,7 @@ const Footer = (): ReactElement => (
       borderTop: `1px solid ${token.outlineVariant}33`,
     }}
   >
-    <div
-      style={{
-        maxWidth: 1200,
-        margin: "0 auto",
-        padding: "24px 64px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 16,
-        opacity: 0.8,
-      }}
-    >
+    <div className="footer-inner">
       <span
         style={{
           fontFamily: "'JetBrains Mono', monospace",
@@ -1181,7 +1308,7 @@ const Footer = (): ReactElement => (
         ROOT / DEV / ARCHITECT
       </span>
       <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: token.primaryContainer }}>
-        © 2026 SYSTEM_ARCHITECT // BUILT_FOR_PERFORMANCE
+        © 2026 FULL_STACK_WEB_DEVELOPER // BUILT_FOR_PERFORMANCE
       </span>
       <div style={{ display: "flex", gap: 32 }}>
         {(["GitHub", "LinkedIn", "Source"] as const).map((l) => (
@@ -1194,6 +1321,7 @@ const Footer = (): ReactElement => (
               color: "#849495",
               textDecoration: "none",
               transition: "color 0.3s",
+              padding: "8px 0",
             }}
             onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) =>
               (e.currentTarget.style.color = token.primaryContainer)
@@ -1224,6 +1352,7 @@ const CursorGlow = (): ReactElement => {
   return (
     <div
       ref={ref}
+      className="cursor-glow"
       style={{
         pointerEvents: "none",
         position: "fixed",
@@ -1246,7 +1375,7 @@ export default function App(): ReactElement {
       <GlobalStyles />
       <CursorGlow />
       <Nav />
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "0 64px" }}>
+      <main className="site-main">
         <Hero />
         <About />
         <Stack />
