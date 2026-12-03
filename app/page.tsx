@@ -582,7 +582,7 @@ const Nav = (): ReactElement => {
       }}
     >
       <div className="nav-inner">
-        <span className="nav-brand">ROOT / DEV / ARCHITECT</span>
+        <span className="nav-brand">ROOT / DEV / WEB</span>
 
         {/* Desktop nav */}
         <nav className="nav-desktop" aria-label="Primary">
@@ -1305,7 +1305,7 @@ const Footer = (): ReactElement => (
           color: token.secondary,
         }}
       >
-        ROOT / DEV / ARCHITECT
+        ROOT / DEV / WEB
       </span>
       <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: token.primaryContainer }}>
         © 2026 FULL_STACK_WEB_DEVELOPER // BUILT_FOR_PERFORMANCE
